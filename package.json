@@ -1,7 +1,7 @@
 {
   "name": "@tumbati/countries-metadata",
   "version": "0.0.6",
-  "description": "List of countries containing country code, currency, dial code, continent, capital, and flags.",
+  "description": "List of countries containing country code, currency, dial code, continent, capital, emoji flags and SVG flags.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -15,14 +15,43 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       }
-    }
+    },
+    "./element": {
+      "import": {
+        "types": "./dist/element.d.mts",
+        "default": "./dist/element.mjs"
+      },
+      "require": {
+        "types": "./dist/element.d.ts",
+        "default": "./dist/element.js"
+      }
+    },
+    "./flags/LICENSE": "./dist/flags/LICENSE",
+    "./flags/*.svg": "./dist/flags/*.svg",
+    "./flags/*": {
+      "import": {
+        "types": "./dist/flags/*.d.mts",
+        "default": "./dist/flags/*.mjs"
+      },
+      "require": {
+        "types": "./dist/flags/*.d.ts",
+        "default": "./dist/flags/*.js"
+      }
+    },
+    "./package.json": "./package.json"
   },
+  "sideEffects": [
+    "./dist/element.js",
+    "./dist/element.mjs"
+  ],
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsup",
-    "test": "test"
+    "generate:flags": "node scripts/generate-flags.mjs",
+    "build": "npm run generate:flags && tsup",
+    "typecheck": "npm run generate:flags && tsc --noEmit",
+    "test": "node --test test/"
   },
   "repository": {
     "type": "git",
@@ -34,10 +63,11 @@
     "dial",
     "code",
     "country",
-    "dial",
-    "code",
-    "country",
-    "name"
+    "name",
+    "flags",
+    "svg",
+    "web-component",
+    "custom-element"
   ],
   "author": "Tumbati",
   "license": "MIT",
@@ -46,6 +76,9 @@
   },
   "homepage": "https://github.com/tumbati/countries-metadata#readme",
   "devDependencies": {
+    "flag-icons": "7.8.0",
+    "jsdom": "31.3.0",
+    "svgo": "4.1.0",
     "ts-node": "^10.9.1",
     "tsup": "^8.0.1",
     "typescript": "^5.3.2"
