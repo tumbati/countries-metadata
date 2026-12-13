@@ -51,7 +51,7 @@
     "generate:flags": "node scripts/generate-flags.mjs",
     "build": "npm run generate:flags && tsup",
     "typecheck": "npm run generate:flags && tsc --noEmit",
-    "test": "node --test test/"
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
